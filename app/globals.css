@@ -210,21 +210,27 @@ button:focus-visible {
   background-size: 28px 28px;
 }
 
-.main-logo-canvas {
+.main-logo-art,
+.palette-logo-art {
   display: block;
-  width: min(1180px, 100%);
-  height: auto;
-  aspect-ratio: 3.6 / 1;
+  aspect-ratio: 1103 / 259;
+  -webkit-mask-image: url("/jiyin-logo-mask.png");
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-image: url("/jiyin-logo-mask.png");
+  mask-mode: alpha;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
 }
 
-.logo-loader {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  color: var(--muted);
-  background: rgba(248, 247, 243, 0.86);
-  font-size: 14px;
+.main-logo-art {
+  width: min(1180px, 100%);
+}
+
+.logo-art--outline {
+  filter: drop-shadow(0 0 6px rgba(38, 133, 255, 0.9)) drop-shadow(0 0 18px rgba(38, 133, 255, 0.45));
 }
 
 .palette-section {
@@ -314,11 +320,9 @@ button:focus-visible {
     #050607;
 }
 
-.palette-thumbnail canvas {
-  display: block;
+.palette-logo-art {
   width: 100%;
-  height: auto;
-  aspect-ratio: 3.55 / 1;
+  max-width: 290px;
 }
 
 .palette-label {
