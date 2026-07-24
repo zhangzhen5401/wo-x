@@ -175,6 +175,16 @@ function familyOf(preset: Preset): Family {
   return "多彩组合";
 }
 
+const SLOGAN_GROUPS = [
+  { name: "个人中意", items: ["极印随行，美好发生", "随时随地，即刻极印", "以极质，印时光"] },
+  { name: "创意生活", items: ["让创意触手可得", "每一张，都有意思", "灵感落地，就用极印", "让生活更出片", "随时随地玩创意", "小日常，大精彩", "灵感不设限", "灵感上线，快乐无限", "玩创意，选极印", "年轻人的创意搭子", "印你所爱，贴你所想", "想印就印，想贴就贴", "所想即印，所爱即贴", "更会玩，更出片", "好时光，自有极印收藏", "每一瞬热爱，都能即刻印出来", "爱意有迹可循，美好即刻可印", "随时随地，即刻极印", "一瞬光影，一印极美", "以极质，印时光", "方寸光影，尽在极印"] },
+  { name: "情感温度", items: ["把爱留在看得见的地方", "让陪伴多一种方式", "小小一张，满满心意", "让想念触手可及", "把温暖留在身边", "把平凡日子变珍藏", "给生活加点料"] },
+  { name: "极印品牌", items: ["极印，让创意有形", "极印，让美好发生", "极印一下，快乐无限", "极印一下，想象成真", "极印，让喜欢看得见", "极印随行，美好发生"] },
+  { name: "照片打印", items: ["让照片重新有温度", "这一刻，值得打印", "让回忆真实可见", "随手拍，马上印", "拍下美好，立刻拥有", "把此刻变成永远", "每一张都有故事", "让喜欢看得见"] },
+  { name: "创意贴纸", items: ["想怎么贴，就怎么切", "想法有形，创意成真", "灵感一动，创意成形", "让创意落地成形", "灵感，即刻成形", "从记录到创造"] },
+  { name: "广告词", items: ["灵感来了，马上印", "拍得好，更要印得好", "创意不等待", "打印，从此更好玩", "让每个想法都有形", "让表达更简单", "让灵感随时发生", "有趣不该只在屏幕里", "把这一刻拿在手里", "小小贴纸，大大想象", "想印就印，想做就做"] },
+] as const;
+
 function logoFill(preset: Preset) {
   const gradient = `linear-gradient(135deg, ${preset.stops.join(", ")})`;
   if (preset.kind === "stripes") return `repeating-linear-gradient(0deg, ${preset.stops[0]} 0 3px, transparent 3px 6px)`;
@@ -191,16 +201,40 @@ function logoFill(preset: Preset) {
 export default function LogoColorStudio() {
   const [selectedId, setSelectedId] = useState("light-03");
   const [background, setBackground] = useState<BackgroundMode>("paper");
+  const [activeFamily, setActiveFamily] = useState<Family>("蓝色系");
+  const [activeSloganGroup, setActiveSloganGroup] = useState("个人中意");
+  const [selectedSlogan, setSelectedSlogan] = useState("极印随行，美好发生");
   const selectedPreset = useMemo(() => PRESETS.find((preset) => preset.id === selectedId) ?? PRESETS[2], [selectedId]);
-  const familyGroups = useMemo(() => FAMILY_ORDER.map((family) => ({ family, presets: PRESETS.filter((preset) => familyOf(preset) === family) })), []);
+  const visiblePresets = useMemo(() => PRESETS.filter((preset) => familyOf(preset) === activeFamily), [activeFamily]);
+  const visibleSlogans = useMemo(() => SLOGAN_GROUPS.find((group) => group.name === activeSloganGroup)?.items ?? SLOGAN_GROUPS[0].items, [activeSloganGroup]);
   const selectPreset = (preset: Preset) => { setSelectedId(preset.id); setBackground(preset.recommendedBackground); };
   const logo = (preset: Preset, className: string) => <span className={`${className}${preset.kind === "outline" ? " logo-art--outline" : ""}`} style={{ background: logoFill(preset) }} aria-hidden="true" />;
   const renderPaletteGroup = (presets: Preset[]) => <div className="palette-grid">{presets.map((preset) => <button className="palette-button" type="button" key={preset.id} aria-label={`在主 Logo 上预览${preset.name}配色`} aria-pressed={selectedId === preset.id} onClick={() => selectPreset(preset)}><div className="palette-thumbnail" data-background={preset.recommendedBackground}>{logo(preset, "palette-logo-art")}</div><div className="palette-label"><strong>{preset.name}</strong><span>{preset.code}</span></div></button>)}</div>;
 
   return <main className="studio-shell">
-    <header className="studio-header"><div className="brand-lockup"><div className="brand-word" aria-hidden="true">极印</div><div className="brand-copy"><h1>Logo 配色实验室</h1><p>按色系浏览全部配色，点击任意方案即可在主 Logo 上预览</p></div></div><div className="palette-total">{PRESETS.length} 组配色</div></header>
-    <div className="audit-summary"><strong>已逐项核对</strong><span>7 张参考图中前两张完全相同，去重后新增 89 组；连同原有 27 组，共 116 组。</span></div>
-    <section className="preview-panel" aria-label="极印 Logo 主预览"><div className="preview-toolbar"><div className="selected-meta" aria-live="polite"><span className="selected-eyebrow">当前方案</span><div className="selected-title"><strong>{selectedPreset.name}</strong><span>{selectedPreset.source} {selectedPreset.code}</span></div></div><div className="background-switcher" aria-label="预览背景">{([{ id: "paper", label: "浅色" }, { id: "ink", label: "深色" }, { id: "grid", label: "透明格" }] as const).map((item) => <button type="button" key={item.id} aria-pressed={background === item.id} onClick={() => setBackground(item.id)}>{item.label}</button>)}</div></div><div className="logo-stage" data-background={background} role="img" aria-label={`极印主 Logo，${selectedPreset.name}配色`}>{logo(selectedPreset, "main-logo-art")}</div></section>
-    {familyGroups.map(({ family, presets }) => <section className="palette-section" aria-labelledby={`${family}-palette-title`} key={family}><div className="section-heading"><h2 id={`${family}-palette-title`}>{family}</h2><p>{presets.length} 组 · 包含原有方案与 7 月 24 日新增参考</p></div>{renderPaletteGroup(presets)}</section>)}
+    <header className="studio-header"><div className="brand-lockup"><div className="brand-word" aria-hidden="true">极印</div><div className="brand-copy"><h1>Logo 与 Slogan 组合实验室</h1><p>在同一预览中组合 Logo 配色与品牌口号</p></div></div><div className="palette-total">{PRESETS.length} 组配色 · 62 条口号</div></header>
+    <div className="customizer-layout">
+      <div className="preview-column">
+        <section className="preview-panel" aria-label="极印 Logo 与 Slogan 主预览">
+          <div className="preview-toolbar"><div className="selected-meta" aria-live="polite"><span className="selected-eyebrow">当前组合</span><div className="selected-title"><strong>{selectedPreset.name}</strong><span>{selectedPreset.code} · {selectedSlogan}</span></div></div><div className="background-switcher" aria-label="预览背景">{([{ id: "paper", label: "浅色" }, { id: "ink", label: "深色" }, { id: "grid", label: "透明格" }] as const).map((item) => <button type="button" key={item.id} aria-pressed={background === item.id} onClick={() => setBackground(item.id)}>{item.label}</button>)}</div></div>
+          <div className="logo-stage" data-background={background} role="img" aria-label={`极印主 Logo，${selectedPreset.name}配色，口号：${selectedSlogan}`}><div className="logo-preview-combo">{logo(selectedPreset, "main-logo-art")}<p className="preview-slogan" style={{ background: logoFill(selectedPreset) }}>{selectedSlogan}</p></div></div>
+          <div className="preview-foot"><span>{selectedPreset.source} · {selectedPreset.code}</span><span>{activeSloganGroup}</span></div>
+        </section>
+      </div>
+
+      <div className="selection-columns">
+        <section className="selection-panel color-selection-panel" aria-labelledby="color-panel-title">
+          <div className="selection-panel-head"><div><span>01</span><h2 id="color-panel-title">选择 Logo 配色</h2></div><b>{visiblePresets.length} 组</b></div>
+          <div className="choice-tabs" aria-label="配色色系">{FAMILY_ORDER.map((family) => <button type="button" key={family} aria-pressed={activeFamily === family} onClick={() => setActiveFamily(family)}>{family}</button>)}</div>
+          <div className="selection-scroll">{renderPaletteGroup(visiblePresets)}</div>
+        </section>
+
+        <section className="selection-panel slogan-selection-panel" aria-labelledby="slogan-panel-title">
+          <div className="selection-panel-head"><div><span>02</span><h2 id="slogan-panel-title">选择 Slogan</h2></div><b>{visibleSlogans.length} 条</b></div>
+          <div className="choice-tabs" aria-label="Slogan 分类">{SLOGAN_GROUPS.map((group) => <button type="button" key={group.name} aria-pressed={activeSloganGroup === group.name} onClick={() => setActiveSloganGroup(group.name)}>{group.name}</button>)}</div>
+          <div className="selection-scroll slogan-list">{visibleSlogans.map((slogan, index) => <button type="button" key={`${activeSloganGroup}-${slogan}-${index}`} aria-pressed={selectedSlogan === slogan} onClick={() => setSelectedSlogan(slogan)}><span>{String(index + 1).padStart(2, "0")}</span><strong>{slogan}</strong></button>)}</div>
+        </section>
+      </div>
+    </div>
   </main>;
 }
