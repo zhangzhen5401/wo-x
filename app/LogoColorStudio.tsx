@@ -25,10 +25,12 @@ type Preset = {
   kind: PresetKind;
   stops: string[];
   recommendedBackground: "paper" | "ink";
-  family?: "蓝紫系" | "青绿系" | "暖色系" | "金属中性色" | "多彩拼色";
+  family?: Family;
 };
 
-const PRESETS: Preset[] = [
+type Family = "蓝色系" | "蓝紫系" | "青绿色系" | "黄绿色系" | "红橙色系" | "粉紫色系" | "金属中性色" | "多彩组合";
+
+const BASE_PRESETS: Preset[] = [
   { id: "light-01", source: "浅底方案", code: "01", name: "石墨黑", kind: "gradient", stops: ["#111821", "#3e4a58", "#151c26"], recommendedBackground: "paper" },
   { id: "light-02", source: "浅底方案", code: "02", name: "朝霞珊瑚", kind: "gradient", stops: ["#ffb21a", "#ff7a3d", "#f51d70"], recommendedBackground: "paper" },
   { id: "light-03", source: "浅底方案", code: "03", name: "湛蓝青", kind: "gradient", stops: ["#1648f4", "#078df0", "#15d7d3"], recommendedBackground: "paper" },
@@ -56,51 +58,121 @@ const PRESETS: Preset[] = [
   { id: "dark-13", source: "深底方案", code: "13", name: "珊瑚三色", kind: "segmented-dark", stops: ["#ff6571", "#ffc332", "#21bcb9"], recommendedBackground: "ink" },
   { id: "dark-14", source: "深底方案", code: "14", name: "雪纸白", kind: "paper", stops: ["#bfc1c4", "#ffffff", "#d7d8da"], recommendedBackground: "ink" },
   { id: "dark-15", source: "深底方案", code: "15", name: "深海蓝光", kind: "outline", stops: ["#07101d", "#122c50", "#07111e"], recommendedBackground: "ink" },
-  { id: "ref-bp-01", source: "7月24日参考", code: "B01", name: "深钴蓝", kind: "gradient", stops: ["#075eff", "#0039bc", "#124bf3"], recommendedBackground: "ink", family: "蓝紫系" },
-  { id: "ref-bp-02", source: "7月24日参考", code: "B02", name: "靛青电光", kind: "gradient", stops: ["#5b48ff", "#3034d9", "#8467ff"], recommendedBackground: "ink", family: "蓝紫系" },
-  { id: "ref-bp-03", source: "7月24日参考", code: "B03", name: "蓝紫幻影", kind: "gradient", stops: ["#27a8ff", "#596fff", "#8f3fec"], recommendedBackground: "ink", family: "蓝紫系" },
-  { id: "ref-bp-04", source: "7月24日参考", code: "B04", name: "紫罗兰霓光", kind: "gradient", stops: ["#935bf9", "#5746e9", "#d748ef"], recommendedBackground: "ink", family: "蓝紫系" },
-  { id: "ref-bp-05", source: "7月24日参考", code: "B05", name: "冰蓝薰衣草", kind: "gradient", stops: ["#bcecff", "#75b8ff", "#b391ff"], recommendedBackground: "ink", family: "蓝紫系" },
-  { id: "ref-bp-06", source: "7月24日参考", code: "B06", name: "蓝紫流光", kind: "holo", stops: ["#00d7ff", "#4a91ff", "#985af8", "#36d5ff"], recommendedBackground: "ink", family: "蓝紫系" },
-  { id: "ref-bp-07", source: "7月24日参考", code: "B07", name: "极夜蓝紫", kind: "metal", stops: ["#112059", "#4c5bb9", "#11172f", "#796ff7"], recommendedBackground: "ink", family: "蓝紫系" },
-  { id: "ref-bp-08", source: "7月24日参考", code: "B08", name: "冷白蓝紫", kind: "gradient", stops: ["#f5f7ff", "#bedcff", "#7d6ef4"], recommendedBackground: "ink", family: "蓝紫系" },
-  { id: "ref-tg-01", source: "7月24日参考", code: "G01", name: "极光青", kind: "gradient", stops: ["#55f1df", "#00cbbf", "#08e3f2"], recommendedBackground: "ink", family: "青绿系" },
-  { id: "ref-tg-02", source: "7月24日参考", code: "G02", name: "青蓝冰晶", kind: "gradient", stops: ["#b4fff7", "#32d4e9", "#208aff"], recommendedBackground: "ink", family: "青绿系" },
-  { id: "ref-tg-03", source: "7月24日参考", code: "G03", name: "海盐薄荷", kind: "gradient", stops: ["#baf7dc", "#5ddab5", "#d9fff0"], recommendedBackground: "ink", family: "青绿系" },
-  { id: "ref-tg-04", source: "7月24日参考", code: "G04", name: "海岛翠绿", kind: "gradient", stops: ["#14d8a5", "#07b894", "#46e58c"], recommendedBackground: "ink", family: "青绿系" },
-  { id: "ref-tg-05", source: "7月24日参考", code: "G05", name: "柠檬青绿", kind: "gradient", stops: ["#d8f227", "#8ee333", "#d9ff60"], recommendedBackground: "ink", family: "青绿系" },
-  { id: "ref-tg-06", source: "7月24日参考", code: "G06", name: "青绿深海", kind: "gradient", stops: ["#0cb6ad", "#18e0c7", "#006b70"], recommendedBackground: "ink", family: "青绿系" },
-  { id: "ref-tg-07", source: "7月24日参考", code: "G07", name: "冰川青蓝", kind: "metal", stops: ["#85f5ee", "#d6ffff", "#44b5df", "#53dbe8"], recommendedBackground: "ink", family: "青绿系" },
-  { id: "ref-warm-01", source: "7月24日参考", code: "W01", name: "炽焰橙红", kind: "gradient", stops: ["#ff3b2f", "#ff7140", "#ffbd23"], recommendedBackground: "ink", family: "暖色系" },
-  { id: "ref-warm-02", source: "7月24日参考", code: "W02", name: "蜜桃金", kind: "gradient", stops: ["#ff6179", "#ffad4d", "#ffd925"], recommendedBackground: "ink", family: "暖色系" },
-  { id: "ref-warm-03", source: "7月24日参考", code: "W03", name: "日落橘", kind: "gradient", stops: ["#ffba20", "#ff713d", "#ff4b42"], recommendedBackground: "ink", family: "暖色系" },
-  { id: "ref-warm-04", source: "7月24日参考", code: "W04", name: "玫红珊瑚", kind: "gradient", stops: ["#ff586b", "#fa2c7a", "#ff5aaa"], recommendedBackground: "ink", family: "暖色系" },
-  { id: "ref-warm-05", source: "7月24日参考", code: "W05", name: "热粉橙", kind: "gradient", stops: ["#ff32b1", "#ff7659", "#ffc135"], recommendedBackground: "ink", family: "暖色系" },
-  { id: "ref-warm-06", source: "7月24日参考", code: "W06", name: "琥珀金橙", kind: "gradient", stops: ["#ffae12", "#ff6d1a", "#ffb62b"], recommendedBackground: "ink", family: "暖色系" },
-  { id: "ref-warm-07", source: "7月24日参考", code: "W07", name: "暖白珊瑚", kind: "metal", stops: ["#ff7363", "#ffe5d6", "#ff907e", "#fff3e8"], recommendedBackground: "ink", family: "暖色系" },
-  { id: "ref-warm-08", source: "7月24日参考", code: "W08", name: "红金锋芒", kind: "segmented-dark", stops: ["#ff303b", "#ffb215", "#ff5f33"], recommendedBackground: "ink", family: "暖色系" },
-  { id: "ref-metal-01", source: "7月24日参考", code: "M01", name: "高光白银", kind: "metal", stops: ["#aeb4bc", "#ffffff", "#d8dce2", "#ffffff"], recommendedBackground: "ink", family: "金属中性色" },
-  { id: "ref-metal-02", source: "7月24日参考", code: "M02", name: "黑铬钛", kind: "metal", stops: ["#171c25", "#737b87", "#141820", "#3f4651"], recommendedBackground: "ink", family: "金属中性色" },
-  { id: "ref-metal-03", source: "7月24日参考", code: "M03", name: "香槟金", kind: "metal", stops: ["#c59d57", "#fff0bd", "#cfaa66", "#f2d18b"], recommendedBackground: "ink", family: "金属中性色" },
-  { id: "ref-metal-04", source: "7月24日参考", code: "M04", name: "铂金灰", kind: "metal", stops: ["#87909a", "#e4e8ed", "#9da5ae", "#f7f7f7"], recommendedBackground: "ink", family: "金属中性色" },
-  { id: "ref-metal-05", source: "7月24日参考", code: "M05", name: "玫瑰金", kind: "metal", stops: ["#b87562", "#ffe2d8", "#c98b77", "#f7c0b2"], recommendedBackground: "ink", family: "金属中性色" },
-  { id: "ref-metal-06", source: "7月24日参考", code: "M06", name: "暖象牙白", kind: "metal", stops: ["#d5c9b4", "#fff9e9", "#ead8bc", "#fdf0d6"], recommendedBackground: "ink", family: "金属中性色" },
-  { id: "ref-metal-07", source: "7月24日参考", code: "M07", name: "珠光幻银", kind: "holo", stops: ["#d5fcff", "#f1ddff", "#ffffff", "#c6e2ff"], recommendedBackground: "ink", family: "金属中性色" },
-  { id: "ref-mix-01", source: "7月24日参考", code: "X01", name: "蓝粉跃迁", kind: "gradient", stops: ["#12c5ff", "#7766ff", "#f741bb"], recommendedBackground: "ink", family: "多彩拼色" },
-  { id: "ref-mix-02", source: "7月24日参考", code: "X02", name: "青粉紫光", kind: "gradient", stops: ["#11e5d0", "#4f87ff", "#ff43a8"], recommendedBackground: "ink", family: "多彩拼色" },
-  { id: "ref-mix-03", source: "7月24日参考", code: "X03", name: "黄蓝对撞", kind: "segmented", stops: ["#c9f217", "#12a6eb"], recommendedBackground: "ink", family: "多彩拼色" },
-  { id: "ref-mix-04", source: "7月24日参考", code: "X04", name: "赤黄对撞", kind: "segmented-dark", stops: ["#ff273e", "#ffcf1c", "#ff6b1d"], recommendedBackground: "ink", family: "多彩拼色" },
 ];
 
-const FAMILY_ORDER = ["蓝紫系", "青绿系", "暖色系", "金属中性色", "多彩拼色"] as const;
+function refPreset(code: string, family: Family, name: string, stops: string[], kind: PresetKind = family === "金属中性色" ? "metal" : "gradient"): Preset {
+  return { id: `ref-${code.toLowerCase()}`, source: `新增参考图 ${code[0]}`, code, name, kind, stops, recommendedBackground: "ink", family };
+}
 
-function familyOf(preset: Preset): (typeof FAMILY_ORDER)[number] {
+const REFERENCE_PRESETS: Preset[] = [
+  refPreset("A01", "蓝紫系", "蓝紫电光", ["#3048F0", "#6030F0", "#1878F0"]),
+  refPreset("A02", "红橙色系", "珊瑚日落", ["#F07848", "#FF9030", "#F04860"]),
+  refPreset("A03", "青绿色系", "青蓝极光", ["#00F0D8", "#30F0F0", "#00C0C0"]),
+  refPreset("A04", "多彩组合", "酸绿蓝黄", ["#A8D818", "#00A8F0", "#F0D800"]),
+  refPreset("A05", "多彩组合", "玫粉蓝紫", ["#F03090", "#A848F0", "#0078F0"]),
+  refPreset("A06", "红橙色系", "赤焰金黄", ["#F01830", "#FF9018", "#F0C000"]),
+  refPreset("A07", "蓝紫系", "冰白蓝紫", ["#D8D8FF", "#4878F0", "#7848F0"]),
+  refPreset("A08", "红橙色系", "杏橙暖金", ["#F07848", "#F0A848", "#FFD8A8"]),
+  refPreset("A09", "青绿色系", "薄荷青绿", ["#D8F0D8", "#18C0A8", "#00C0A8"]),
+
+  refPreset("C01", "蓝色系", "纯钴蓝", ["#0030C0", "#0048F0", "#0048FF"]),
+  refPreset("C02", "蓝色系", "天青配白", ["#00C0F0", "#00C0FF", "#FFFFFF"]),
+  refPreset("C03", "粉紫色系", "紫粉霓虹", ["#301848", "#D848F0", "#F048F0"]),
+  refPreset("C04", "青绿色系", "高亮青蓝", ["#004848", "#00D8D8", "#00F0F0"]),
+  refPreset("C05", "蓝紫系", "长春花配白", ["#4878FF", "#C0C0C0", "#FFFFFF"]),
+  refPreset("C06", "粉紫色系", "粉晶配白", ["#FF90F0", "#F0F0F0", "#FFFFFF"]),
+  refPreset("C07", "蓝紫系", "薰衣草紫", ["#7860A8", "#A890F0", "#C090FF"]),
+  refPreset("C08", "蓝紫系", "宝蓝紫配白", ["#4878F0", "#C0C0C0", "#FFFFFF"]),
+  refPreset("C09", "青绿色系", "水绿配白", ["#30C0C0", "#48D8C0", "#C0F0F0"]),
+  refPreset("C10", "蓝色系", "冰蓝配白", ["#A8D8F0", "#C0F0FF", "#FFFFFF"]),
+  refPreset("C11", "多彩组合", "蓝青玫粉", ["#3090FF", "#4890FF", "#FF78C0"]),
+  refPreset("C12", "多彩组合", "天青紫霞", ["#18C0FF", "#7848C0", "#A860FF"]),
+  refPreset("C13", "蓝色系", "雪白冰蓝", ["#F0F0FF", "#D8F0FF", "#90A8C0"]),
+  refPreset("C14", "蓝紫系", "紫蓝柔光", ["#6078F0", "#A878F0", "#C078FF"]),
+  refPreset("C15", "多彩组合", "青蓝紫渐变", ["#60D8FF", "#30A8FF", "#7848F0"]),
+
+  refPreset("D01", "红橙色系", "烈焰橙红", ["#F04830", "#FF6030", "#FF7830"]),
+  refPreset("D02", "红橙色系", "珊瑚橙黄", ["#FF6060", "#FF7848", "#FFC030"]),
+  refPreset("D03", "红橙色系", "琥珀橙", ["#F09000", "#FFA800", "#F0A800"]),
+  refPreset("D04", "粉紫色系", "红莓粉", ["#F04860", "#F06060", "#FF3060"]),
+  refPreset("D05", "红橙色系", "金橘", ["#FFA818", "#FFA830", "#FF7830"]),
+  refPreset("D06", "粉紫色系", "珊瑚粉", ["#F07878", "#FF78A8", "#F078A8"]),
+  refPreset("D07", "红橙色系", "蜜桃金黄", ["#FF9060", "#FFC030", "#FFD8A8"]),
+  refPreset("D08", "红橙色系", "正红玫色", ["#F01848", "#F03048", "#FF3048"]),
+  refPreset("D09", "粉紫色系", "玫粉珊瑚", ["#F048A8", "#FF60C0", "#F07860"]),
+  refPreset("D10", "红橙色系", "深琥珀", ["#C07800", "#F09000", "#FFA800"]),
+  refPreset("D11", "粉紫色系", "玫粉橙霞", ["#F03090", "#F07860", "#F09030"]),
+  refPreset("D12", "红橙色系", "朱红象牙", ["#F04830", "#FF4830", "#FFD8A8"]),
+  refPreset("D13", "金属中性色", "哑光香槟金", ["#C0A860", "#D8A860", "#F0C078"]),
+  refPreset("D14", "粉紫色系", "烟粉玫瑰", ["#C04860", "#D86078", "#F06078"]),
+  refPreset("D15", "红橙色系", "橙红配白", ["#FF4830", "#FF6030", "#FFFFFF"]),
+  refPreset("D16", "金属中性色", "金黄配白", ["#FFC018", "#F0F0F0", "#FFFFFF"]),
+  refPreset("D17", "粉紫色系", "珊瑚粉配白", ["#F07878", "#FF9078", "#FFFFFF"]),
+  refPreset("D18", "红橙色系", "正红配白", ["#F03030", "#F0F0F0", "#FFFFFF"]),
+  refPreset("D19", "粉紫色系", "浅珊瑚配白", ["#F07878", "#FF9078", "#FFFFFF"]),
+  refPreset("D20", "多彩组合", "金黄粉白", ["#FFC018", "#F060A0", "#FFFFFF"]),
+
+  refPreset("E01", "黄绿色系", "酸性黄绿", ["#A8D818", "#C0D818", "#C0F018"]),
+  refPreset("E02", "青绿色系", "浅薄荷", ["#78A890", "#90D8C0", "#A8F0D8"]),
+  refPreset("E03", "青绿色系", "翡翠青", ["#00D8C0", "#18D8A8", "#30C0A8"]),
+  refPreset("E04", "青绿色系", "深翡翠", ["#004830", "#00A878", "#18C078"]),
+  refPreset("E05", "蓝色系", "晴空蓝", ["#48A8F0", "#60C0F0", "#78D8FF"]),
+  refPreset("E06", "黄绿色系", "嫩叶黄绿", ["#A8D848", "#C0D848", "#D8F090"]),
+  refPreset("E07", "金属中性色", "雾银", ["#909090", "#A8A8A8", "#C0C0C0"]),
+  refPreset("E08", "金属中性色", "奶油香槟", ["#D8C090", "#F0D8A8", "#606048"]),
+  refPreset("E09", "金属中性色", "裸粉香槟", ["#D8A890", "#F0C0A8", "#F0D8C0"]),
+  refPreset("E10", "蓝紫系", "冰蓝薰衣草", ["#4890F0", "#787890", "#D8D8FF"]),
+  refPreset("E11", "蓝紫系", "电紫蓝", ["#6060F0", "#6078F0", "#7860F0"]),
+  refPreset("E12", "多彩组合", "玫粉橙霞", ["#F03090", "#F04878", "#FF8A38"]),
+  refPreset("E13", "蓝色系", "灰蓝青", ["#4890A8", "#60A8D8", "#60C0F0"]),
+  refPreset("E14", "金属中性色", "纯白银", ["#909090", "#F0F0F0", "#FFFFFF"]),
+  refPreset("E15", "金属中性色", "深石墨", ["#303048", "#304848", "#486060"]),
+
+  refPreset("F01", "蓝色系", "皇家蓝", ["#003078", "#0048C0", "#0060FF"]),
+  refPreset("F02", "蓝紫系", "靛蓝紫", ["#303090", "#4848F0", "#6048F0"]),
+  refPreset("F03", "蓝色系", "电光青蓝", ["#00C0D8", "#00D8F0", "#00F0FF"]),
+  refPreset("F04", "青绿色系", "荧光青绿", ["#00F0C0", "#00F0D8", "#00F0F0"]),
+  refPreset("F05", "蓝色系", "冰湖蓝", ["#78C0D8", "#90D8F0", "#90D8FF"]),
+  refPreset("F06", "青绿色系", "浅薄荷青", ["#489078", "#78F0C0", "#78FFD8"]),
+  refPreset("F07", "蓝紫系", "柔紫丁香", ["#9078C0", "#C090F0", "#C0A8FF"]),
+  refPreset("F08", "蓝色系", "深电蓝", ["#0030A8", "#0048F0", "#0048FF"]),
+  refPreset("F09", "青绿色系", "深海青", ["#00D8A8", "#00D8C0", "#18C0C0"]),
+  refPreset("F10", "蓝紫系", "长春花蓝", ["#4860C0", "#6060D8", "#6078F0"]),
+  refPreset("F11", "多彩组合", "天青紫光", ["#48D8FF", "#7878F0", "#9060F0"]),
+  refPreset("F12", "多彩组合", "蓝粉对撞", ["#0078FF", "#F048A8", "#A83078"]),
+  refPreset("F13", "蓝色系", "湖光青蓝", ["#00C0F0", "#00D8F0", "#00F0FF"]),
+  refPreset("F14", "多彩组合", "青紫跃迁", ["#18D8F0", "#6030A8", "#9030F0"]),
+  refPreset("F15", "多彩组合", "蓝紫玫粉", ["#4878F0", "#D860D8", "#F060C0"]),
+
+  refPreset("G01", "金属中性色", "镜面银", ["#A8A8A8", "#D8D8D8", "#F0F0F0"]),
+  refPreset("G02", "金属中性色", "枪灰钛", ["#303048", "#484860", "#607878"]),
+  refPreset("G03", "金属中性色", "香槟金", ["#A89078", "#C0A890", "#D8C0A8"]),
+  refPreset("G04", "金属中性色", "玫瑰金", ["#C09078", "#D8A890", "#D8A8A8"]),
+  refPreset("G05", "金属中性色", "古铜橙", ["#A86048", "#C07848", "#C09060"]),
+  refPreset("G06", "金属中性色", "象牙暖白", ["#D8D8C0", "#F0D8C0", "#F0F0D8"]),
+  refPreset("G07", "金属中性色", "砂岩米金", ["#909078", "#A8A890", "#C0A890"]),
+  refPreset("G08", "金属中性色", "冷钢蓝灰", ["#607878", "#789090", "#90A8A8"]),
+  refPreset("G09", "金属中性色", "鼠尾草灰绿", ["#789078", "#90A890", "#A8A890"]),
+  refPreset("G10", "金属中性色", "淡紫银", ["#C0C0C0", "#C0C0D8", "#D8C0D8"]),
+  refPreset("G11", "金属中性色", "黑铬", ["#303030", "#606060", "#909090"]),
+  refPreset("G12", "金属中性色", "海军蓝金", ["#303048", "#304860", "#C0A890"]),
+  refPreset("G13", "金属中性色", "珠光白", ["#909090", "#D8D8F0", "#F0F0F0"]),
+  refPreset("G14", "金属中性色", "灰粉玫瑰金", ["#786060", "#907878", "#C0A890"]),
+  refPreset("G15", "金属中性色", "青钢渐变", ["#304848", "#6090A8", "#78C0C0"]),
+];
+
+const PRESETS = [...BASE_PRESETS, ...REFERENCE_PRESETS];
+const FAMILY_ORDER: Family[] = ["蓝色系", "蓝紫系", "青绿色系", "黄绿色系", "红橙色系", "粉紫色系", "金属中性色", "多彩组合"];
+
+function familyOf(preset: Preset): Family {
   if (preset.family) return preset.family;
-  if (["light-02", "light-05", "dark-06", "dark-13"].includes(preset.id)) return "暖色系";
-  if (["light-04", "dark-04", "dark-07"].includes(preset.id)) return "青绿系";
-  if (["light-08", "light-09", "dark-01", "dark-02", "dark-08", "dark-10", "dark-11", "dark-14", "dark-15"].includes(preset.id)) return "金属中性色";
-  if (["light-06", "light-11", "dark-09", "light-05", "dark-13"].includes(preset.id)) return "多彩拼色";
-  return "蓝紫系";
+  if (["light-03", "light-10", "light-12", "dark-03"].includes(preset.id)) return "蓝色系";
+  if (["light-07", "dark-05", "dark-12"].includes(preset.id)) return "蓝紫系";
+  if (["light-04", "dark-04"].includes(preset.id)) return "青绿色系";
+  if (["dark-07"].includes(preset.id)) return "黄绿色系";
+  if (["light-02", "dark-06"].includes(preset.id)) return "红橙色系";
+  if (["light-08", "light-09", "dark-01", "dark-02", "dark-08", "dark-10", "dark-11", "dark-14", "dark-15", "light-01"].includes(preset.id)) return "金属中性色";
+  return "多彩组合";
 }
 
 function logoFill(preset: Preset) {
@@ -127,6 +199,7 @@ export default function LogoColorStudio() {
 
   return <main className="studio-shell">
     <header className="studio-header"><div className="brand-lockup"><div className="brand-word" aria-hidden="true">极印</div><div className="brand-copy"><h1>Logo 配色实验室</h1><p>按色系浏览全部配色，点击任意方案即可在主 Logo 上预览</p></div></div><div className="palette-total">{PRESETS.length} 组配色</div></header>
+    <div className="audit-summary"><strong>已逐项核对</strong><span>7 张参考图中前两张完全相同，去重后新增 89 组；连同原有 27 组，共 116 组。</span></div>
     <section className="preview-panel" aria-label="极印 Logo 主预览"><div className="preview-toolbar"><div className="selected-meta" aria-live="polite"><span className="selected-eyebrow">当前方案</span><div className="selected-title"><strong>{selectedPreset.name}</strong><span>{selectedPreset.source} {selectedPreset.code}</span></div></div><div className="background-switcher" aria-label="预览背景">{([{ id: "paper", label: "浅色" }, { id: "ink", label: "深色" }, { id: "grid", label: "透明格" }] as const).map((item) => <button type="button" key={item.id} aria-pressed={background === item.id} onClick={() => setBackground(item.id)}>{item.label}</button>)}</div></div><div className="logo-stage" data-background={background} role="img" aria-label={`极印主 Logo，${selectedPreset.name}配色`}>{logo(selectedPreset, "main-logo-art")}</div></section>
     {familyGroups.map(({ family, presets }) => <section className="palette-section" aria-labelledby={`${family}-palette-title`} key={family}><div className="section-heading"><h2 id={`${family}-palette-title`}>{family}</h2><p>{presets.length} 组 · 包含原有方案与 7 月 24 日新增参考</p></div>{renderPaletteGroup(presets)}</section>)}
   </main>;

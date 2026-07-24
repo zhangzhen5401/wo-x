@@ -100,6 +100,24 @@ button:focus-visible {
   font-size: 14px;
 }
 
+.audit-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: -8px 0 18px;
+  padding: 10px 14px;
+  border: 1px solid rgba(37, 99, 235, 0.16);
+  border-radius: 14px;
+  background: rgba(239, 246, 255, 0.72);
+  color: #38506d;
+  font-size: 13px;
+}
+
+.audit-summary strong {
+  flex: 0 0 auto;
+  color: #1d4ed8;
+}
+
 .preview-panel {
   overflow: hidden;
   border: 1px solid var(--line);
@@ -366,6 +384,12 @@ button:focus-visible {
 
   .studio-header {
     align-items: flex-start;
+  }
+
+  .audit-summary {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
   }
 
   .brand-word {
